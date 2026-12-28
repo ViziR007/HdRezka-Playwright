@@ -75,6 +75,7 @@ Fixture `registrationPage` залежить від `registrationApi`, тому �
 
 ## Правила
 
+- Адреси сторінок зберігай у `src/config/urls.ts`, порт демосайту — у `demo-site/config.ts`.
 - Перед кожною дією та `expect(locator)` став `await`. ESLint нагадає, якщо забудеш.
 - Перевіряй через `await expect(locator)...`: Playwright сам дочекається результату.
 - Не використовуй `waitForTimeout`. Єдиний виняток — перевірка, що запит **не** надіслано:

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
+import { DEMO_SITE_URL } from './demo-site/config';
 
-const DEMO_SITE_URL = 'http://localhost:4173';
 const baseURL = process.env.BASE_URL ?? DEMO_SITE_URL;
 
 const testDir = defineBddConfig({

@@ -1,8 +1,9 @@
 import { expect } from '@playwright/test';
+import { urls } from '../config/urls';
 import { Given, Then, When } from '../fixtures';
 
 Given('user opens home page', async ({ page }) => {
-  await page.goto('/');
+  await page.goto(urls.home);
 });
 
 When('user opens section {string}', async ({ header }, section: string) => {

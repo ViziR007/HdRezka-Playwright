@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import { urls } from '../config/urls';
 import type { User } from '../test-data/user';
 
 export class RegistrationPage {
@@ -19,7 +20,7 @@ export class RegistrationPage {
   }
 
   async open(): Promise<void> {
-    await this.page.goto('/registration/');
+    await this.page.goto(urls.registration);
   }
 
   async fill(user: User): Promise<void> {
