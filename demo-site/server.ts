@@ -1,8 +1,7 @@
 import { createServer } from 'node:http';
+import { DEMO_SITE_PORT, DEMO_SITE_URL } from './config.ts';
 import { genres, sections, titles, type GenreId, type SectionId, type Title } from './data.ts';
 import { layout, registrationPage } from './templates.ts';
-
-const PORT = 4173;
 
 const sortTabs = {
   last: 'Последние поступления',
@@ -76,9 +75,9 @@ function findPage(url: URL): string | undefined {
 }
 
 createServer((request, response) => {
-  const page = findPage(new URL(request.url ?? '/', `http://localhost:${PORT}`));
+  const page = findPage(new URL(request.url ?? '/', DEMO_SITE_URL));
   response.writeHead(page ? 200 : 404, { 'Content-Type': 'text/html; charset=utf-8' });
   response.end(page ?? layout('<h1>Страница не найдена</h1>'));
-}).listen(PORT, 'localhost', () => {
-  console.log(`Demo site: http://localhost:${PORT}`);
+}).listen(DEMO_SITE_PORT, 'localhost', () => {
+  console.log(`Demo site: ${DEMO_SITE_URL}`);
 });
