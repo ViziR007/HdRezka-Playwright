@@ -1,0 +1,32 @@
+{
+  "name": "hdrezka-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI tests for a film catalogue: TypeScript, Playwright, Cucumber (playwright-bdd)",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo-site": "node demo-site/server.ts",
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:headed": "bddgen && playwright test --headed --workers=1",
+    "test:ui": "bddgen && playwright test --ui",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "report": "playwright show-report",
+    "check": "bddgen && tsc && eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "playwright-bdd": "^10.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
